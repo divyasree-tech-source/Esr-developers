@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --color-brand: #1b7a47;
+  --color-brand-dark: #14603a;
+  --color-brand-soft: #e8f3ec;
+  --color-ink: #101828;
+  --color-muted: #5b6474;
+  --color-line: #e7eaee;
+  --color-forest: #0e2a21;
+  --color-forest-2: #123528;
+  --color-cream: #f6f8f6;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+h1, h2 { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.01em; }
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.type-cursor { animation: blink 0.9s steps(1) infinite; }
+p { text-wrap: pretty; }
+
+.ease-out-expo { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Infinite auto scroll marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee var(--marquee-duration, 40s) linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  html { scroll-behavior: auto; }
+}
